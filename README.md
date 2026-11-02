@@ -1,6 +1,6 @@
 # GWM RU for Home Assistant
 
-![Горизонтальный пульт Studio в Home Assistant: управление и телеметрия Haval H3](docs/images/remote-studio-horizontal.png)
+https://github.com/user-attachments/assets/23a07424-18cf-42da-8646-b859cd16a570
 
 Неофициальная интеграция для российского облака **GWM / HAVAL / TANK / ORA / WEY**: состояние автомобиля, удалённое управление и шесть встроенных карточек Dashboard.
 
