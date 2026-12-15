@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import json
 from typing import Any
 
-from homeassistant.components.sensor import SensorEntity, SensorEntityDescription
+from homeassistant.components.sensor import SensorEntity, SensorEntityDescription, SensorStateClass
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -32,6 +32,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
             native_unit_of_measurement=defn.unit,
             icon=defn.icon,
             device_class=defn.device_class,
+            state_class=(
+                SensorStateClass.MEASUREMENT
+                if defn.device_class in {"pressure", "temperature", "voltage"}
+                else None
+            ),
         )
         for defn in list(ITEM_MAP.values()) + list(EXTRA_SENSORS.values())
     )
